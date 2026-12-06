@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Baddest Workspace</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Integrated workspace</p>
+        <h1>The Baddest</h1>
+      </header>
+      <nav class="tabs" aria-label="Workspace views">
+        <button class="tab active" data-view="code">Code</button>
+        <button class="tab" data-view="sheet">Spreadsheet</button>
+      </nav>
+
+      <section id="code-view" class="view active">
+        <div class="panel code-panel">
+          <div class="panel-heading">
+            <label for="language">Language</label>
+            <select id="language">
+              <option value="javascript">JavaScript</option>
+              <option value="python">Python</option>
+              <option value="html">HTML</option>
+              <option value="json">JSON</option>
+            </select>
+            <button id="run-code" class="primary">Run code</button>
+          </div>
+          <textarea id="code-editor" spellcheck="false" aria-label="Code editor"></textarea>
+          <pre id="code-output" class="output" aria-live="polite"></pre>
+        </div>
+      </section>
+
+      <section id="sheet-view" class="view">
+        <div class="panel">
+          <div class="toolbar">
+            <input id="csv-file" type="file" accept=".csv,text/csv" />
+            <button id="export-csv">Export CSV</button>
+            <button id="add-row">Add row</button>
+            <button id="add-column">Add column</button>
+          </div>
+          <div id="grid-wrap" class="grid-wrap">
+            <table id="sheet-grid" aria-label="Spreadsheet"></table>
+          </div>
+        </div>
+      </section>
+
+      <aside class="automation">
+        <div class="automation-title">
+          <div>
+            <p class="eyebrow">Automation</p>
+            <h2>Visible runner</h2>
+          </div>
+          <span id="runner-status" class="status idle">Idle</span>
+        </div>
+        <div class="automation-controls">
+          <button id="run-automation" class="primary">Fill sheet with sequence</button>
+          <button id="pause-automation" disabled>Pause</button>
+          <button id="stop-automation" disabled>Stop</button>
+        </div>
+        <div class="audit-heading">
+          <h3>Audit log</h3>
+          <button id="clear-log">Clear</button>
+        </div>
+        <ol id="audit-log" class="audit-log"></ol>
+      </aside>
+    </main>
+  <script src="app.js"></script>
+</body>
+</html>
